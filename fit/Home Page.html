@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLife Pro</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    /* ===== Navigation Bar ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(42, 111, 111, 0.9);
+      padding: 1em 2em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #daf1f1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: #daf1f1;
+      text-decoration: none;
+      margin-left: 1.5em;
+      font-weight: 600;
+      transition: 0.3s;
+      padding: 0.4em 0.6em;
+      border-radius: 8px;
+    }
+    nav a:hover {
+      background-color: #1e4d4d;
+      color: #fff;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(42,111,111,0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      animation: fadeInUp 1s ease forwards;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5em;
+      color: #ffffff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 1.5em;
+      color: #e0f7f7;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+    .hero-content .btn {
+      background-color: #daf1f1;
+      color: #2a6f6f;
+      padding: 0.8em 2em;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: 0.3s;
+      display: inline-block;
+      margin: 0.5em;
+    }
+    .hero-content .btn:hover {
+      background-color: #1e4d4d;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* ===== Keyframe Animation ===== */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Section Placeholder ===== */
+    section {
+      min-height: 80vh;
+      padding: 5em 2em;
+      background: #2a6f6f;
+      text-align: center;
+    }
+    section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1em;
+      color: #daf1f1;
+    }
+    section p {
+      font-size: 1.2rem;
+      color: #e0f7f7;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-content p { font-size: 1.1rem; }
+      nav a { margin-left: 1em; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+   <a href="Home Page.html">
+  <img src="https://th.bing.com/th/id/R.0349e9e6acfb8448918bad2368b6ece5?rik=CrvO8tOkmmV8Uw&riu=http%3a%2f%2f48hourslogo.com%2f48hourslogo_data%2f2015%2f02%2f15%2f201502152222192780.png&ehk=rHn5h3vejPRrJhJJ3Y7%2bWpi7Xbtg7T9JcvtFPbW0XXs%3d&risl=&pid=ImgRaw&r=0" alt="FitLife Pro Logo" class="logo" fxFlex="10%" width="70px" height="70px"
+    
+  </div>
+</a>
+
+
+    <nav>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+          <a href="product.html">Shop</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Achieve Your Best Self</h1>
+      <p>Join FitLife Pro to transform your body, mind, and lifestyle with expert coaching and personalized programs.</p>
+      <a href="services.html" class="btn">Explore Services</a>
+      <a href="contact.html" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About FitLife Pro</h2>
+    <p>FitLife Pro is dedicated to helping you reach your health and fitness goals through tailored workout programs, nutrition guidance, and professional coaching. Our mission is to make fitness accessible, fun, and sustainable for everyone.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <p>We offer Weight Loss Programs, Muscle Gain Plans, Yoga & Flexibility Coaching, and Personalized Nutrition Coaching. Designed for all levels, our programs help you achieve measurable results.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Reach out for consultation, sign-up, or any questions. Email: support@fitlifepro.com | Phone: +1 555 123 4567</p>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitLife Pro - User Account</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <header>
+    <h1>FitLife Pro Member Access</h1>
+  </header>
+
+  <!-- Login & Register Forms -->
+  <section id="auth-forms">
+    <div id="login">
+      <h2>Login</h2>
+      <form action="login_process.php" method="POST">
+        <label for="login-email">Email:</label><br />
+        <input type="email" id="login-email" name="email" required /><br /><br />
+
+        <label for="login-password">Password:</label><br />
+        <input type="password" id="login-password" name="password" required /><br /><br />
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <div id="register" style="margin-top: 40px;">
+      <h2>Register</h2>
+      <form action="register_process.php" method="POST">
+        <label for="reg-name">Full Name:</label><br />
+        <input type="text" id="reg-name" name="fullname" required /><br /><br />
+
+        <label for="reg-email">Email:</label><br />
+        <input type="email" id="reg-email" name="email" required /><br /><br />
+
+        <label for="reg-password">Password:</label><br />
+        <input type="password" id="reg-password" name="password" required /><br /><br />
+
+        <label for="reg-password-confirm">Confirm Password:</label><br />
+        <input type="password" id="reg-password-confirm" name="password_confirm" required /><br /><br />
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Sample Dashboard (Visible after login) -->
+  <section id="dashboard" style="margin-top: 60px;">
+    <h2>Welcome, [User Name]</h2>
+
+    <article id="personal-info">
+      <h3>Your Profile</h3>
+      <p><strong>Name:</strong> John Doe</p>
+      <p><strong>Email:</strong> john.doe@example.com</p>
+      <p><strong>Membership:</strong> Pro Plan</p>
+    </article>
+
+    <article id="progress-tracker">
+      <h3>Your Progress</h3>
+      <ul>
+        <li>Weight: 75 kg (Goal: 70 kg)</li>
+        <li>Workouts completed this month: 12</li>
+        <li>Current streak: 5 days</li>
+      </ul>
+    </article>
+
+    <article id="resources">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="workout-plan.html">Your Workout Plan</a></li>
+        <li><a href="nutrition-plan.html">Your Nutrition Plan</a></li>
+        <li><a href="videos.html">Tutorial Videos</a></li>
+      </ul>
+    </article>
+  </section>
+
+</body>
+</html>

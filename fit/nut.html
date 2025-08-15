@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitLife Pro - Nutrition & Tips</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <header>
+    <h1>Nutrition & Workout Tips</h1>
+    <p>Helpful advice to keep you healthy, fit, and motivated.</p>
+  </header>
+
+  <!-- Blog-style Posts -->
+  <section id="blog-posts">
+    <article>
+      <h2>5 Easy Nutrition Tips for a Healthier You</h2>
+      <p>Eating clean doesn’t have to be complicated. Here are 5 simple tips to improve your diet and boost your energy levels.</p>
+      <a href="posts/nutrition-tips.html">Read More</a>
+    </article>
+
+    <article>
+      <h2>Top 10 Exercises to Build Core Strength</h2>
+      <p>Strengthen your core with these effective exercises you can do at home or in the gym.</p>
+      <a href="posts/core-exercises.html">Read More</a>
+    </article>
+
+    <article>
+      <h2>Healthy Smoothie Recipes to Power Your Day</h2>
+      <p>Try these delicious and nutritious smoothie recipes packed with vitamins and antioxidants.</p>
+      <a href="posts/smoothie-recipes.html">Read More</a>
+    </article>
+  </section>
+
+  <!-- How-to Guides / Videos -->
+  <section id="how-to-guides">
+    <h2>How-To Guides & Videos</h2>
+    <article>
+      <h3>How to Prepare a Balanced Meal</h3>
+      <video controls width="320" height="240" poster="images/balanced-meal.jpg">
+        <source src="videos/balanced-meal.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p>Learn the basics of assembling a meal that fuels your workouts and supports recovery.</p>
+    </article>
+
+    <article>
+      <h3>Proper Form for Squats</h3>
+      <video controls width="320" height="240" poster="images/squats.jpg">
+        <source src="videos/squat-form.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p>Watch this quick tutorial to master your squat form and avoid injuries.</p>
+    </article>
+  </section>
+
+  <!-- User Engagement - Comments -->
+  <section id="comments">
+    <h2>What Our Readers Say</h2>
+
+    <article class="comment">
+      <p><strong>Alice:</strong> These nutrition tips really helped me improve my eating habits. Thanks, FitLife Pro!</p>
+    </article>
+
+    <article class="comment">
+      <p><strong>Mark:</strong> The workout videos are clear and easy to follow. Great content!</p>
+    </article>
+
+    <!-- Comment Form (Static, no backend) -->
+    <form action="#" method="POST">
+      <h3>Leave a Comment</h3>
+      <label for="name">Name:</label><br />
+      <input type="text" id="name" name="name" required /><br /><br />
+      <label for="comment">Comment:</label><br />
+      <textarea id="comment" name="comment" rows="4" required></textarea><br /><br />
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+</body>
+</html>

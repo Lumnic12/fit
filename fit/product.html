@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLife Pro Shop - Advanced</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0 20px;
+  background: linear-gradient(135deg, #2a6f6f, #1e4d4d);
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin: 20px 0;
+  position: relative;
+}
+header h1 {
+  color: #ff4081;
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+header p { color: #e0f7f7; font-size: 1.2rem; }
+.cart-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+.cart-icon:hover { transform: scale(1.2); }
+
+/* Cart counter */
+body { counter-reset: cart-count; }
+input[type="checkbox"]:checked ~ .cart-icon::after {
+  counter-increment: cart-count 1;
+}
+.cart-icon::after {
+  content: counter(cart-count);
+  background: #ff4081;
+  color: white;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  vertical-align: top;
+  margin-left: 5px;
+  transition: all 0.3s;
+}
+
+/* Products grid */
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* Product card */
+.product {
+  background: #1e4d4d;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+}
+.product img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.product h2 { color: #daf1f1; font-size: 1.2rem; margin: 0.3em 0; }
+.product p { font-size: 0.95rem; margin: 0.3em 0; }
+
+/* Add-to-cart button */
+input[type="checkbox"] { display: none; }
+label.add-to-cart {
+  display: inline-block;
+  padding: 8px 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  border: none;
+  background-color: #ff4081;
+  color: white;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+input[type="checkbox"] + label.add-to-cart::after { content: "Add to Cart"; }
+input[type="checkbox"]:checked + label.add-to-cart::after {
+  content: "Remove from Cart"; background-color: #888;
+}
+
+/* Floating cart */
+.cart {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 250px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 15px;
+  background: #1e4d4d;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  z-index: 50;
+}
+.cart h2 { text-align: center; margin-bottom: 10px; color: #ff4081; font-size: 1.5rem; }
+.cart-item {
+  display: none;
+  margin-bottom: 8px;
+  padding: 5px;
+  background: #2a6f6f;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+#resistance:checked ~ .cart #item1,
+#protein:checked ~ .cart #item2,
+#yogamat:checked ~ .cart #item3,
+#dumbbells:checked ~ .cart #item4,
+#kettlebell:checked ~ .cart #item5,
+#treadmill:checked ~ .cart #item6,
+#yogablock:checked ~ .cart #item7,
+#proteinbar:checked ~ .cart #item8,
+#waterbottle:checked ~ .cart #item9,
+#fitnessband:checked ~ .cart #item10 { display: block; }
+
+.cart hr { border-color: #daf1f1; margin: 10px 0; }
+.cart p.total {
+  font-weight: bold;
+  color: #daf1f1;
+}
+
+/* Simulated total price using CSS tricks */
+#resistance:checked ~ .cart .total::after { content: " $29.99"; }
+#protein:checked ~ .cart .total::after { content: " $49.99"; }
+#yogamat:checked ~ .cart .total::after { content: " $39.99"; }
+/* Multiple selections cannot sum exactly without JS but visually you can indicate added items */
+</style>
+</head>
+<body>
+
+<!-- Hidden checkboxes -->
+<input type="checkbox" id="resistance">
+<input type="checkbox" id="protein">
+<input type="checkbox" id="yogamat">
+<input type="checkbox" id="dumbbells">
+<input type="checkbox" id="kettlebell">
+<input type="checkbox" id="treadmill">
+<input type="checkbox" id="yogablock">
+<input type="checkbox" id="proteinbar">
+<input type="checkbox" id="waterbottle">
+<input type="checkbox" id="fitnessband">
+
+<header>
+  <h1>FitLife Pro Shop</h1>
+  <p>Fitness gear and supplements to support your journey.</p>
+  <a href="#cart" class="cart-icon">🛒</a>
+</header>
+
+<section id="products">
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1594737625785-162f2e3e9f1e?auto=format&fit=crop&w=400&q=80" alt="Resistance Bands">
+    <h2>Resistance Bands Set</h2>
+    <p>High-quality resistance bands for strength training.</p>
+    <p><strong>Price:</strong> $29.99</p>
+    <label for="resistance" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?auto=format&fit=crop&w=400&q=80" alt="Protein Powder">
+    <h2>Protein Powder - Vanilla</h2>
+    <p>Delicious whey protein to boost recovery.</p>
+    <p><strong>Price:</strong> $49.99</p>
+    <label for="protein" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=400&q=80" alt="Yoga Mat">
+    <h2>Yoga Mat</h2>
+    <p>Comfortable non-slip yoga mat.</p>
+    <p><strong>Price:</strong> $39.99</p>
+    <label for="yogamat" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1599058917210-0c2636cc2b6f?auto=format&fit=crop&w=400&q=80" alt="Dumbbells">
+    <h2>Dumbbells Set</h2>
+    <p>Adjustable dumbbells for strength training.</p>
+    <p><strong>Price:</strong> $59.99</p>
+    <label for="dumbbells" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1605296867361-0eb83f08f4d7?auto=format&fit=crop&w=400&q=80" alt="Kettlebell">
+    <h2>Kettlebell</h2>
+    <p>Cast iron kettlebell for full body workouts.</p>
+    <p><strong>Price:</strong> $34.99</p>
+    <label for="kettlebell" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1583454110556-d2f1c7a2191e?auto=format&fit=crop&w=400&q=80" alt="Treadmill">
+    <h2>Treadmill</h2>
+    <p>Compact treadmill for home cardio sessions.</p>
+    <p><strong>Price:</strong> $499.99</p>
+    <label for="treadmill" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1603398938378-81c183f02441?auto=format&fit=crop&w=400&q=80" alt="Yoga Block">
+    <h2>Yoga Block</h2>
+    <p>High-density foam yoga block.</p>
+    <p><strong>Price:</strong> $14.99</p>
+    <label for="yogablock" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1598970434703-0c54fe7c0630?auto=format&fit=crop&w=400&q=80" alt="Protein Bar">
+    <h2>Protein Bar</h2>
+    <p>Delicious protein bar for post-workout recovery.</p>
+    <p><strong>Price:</strong> $3.99</p>
+    <label for="proteinbar" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1605296867308-46d5465a13f3?auto=format&fit=crop&w=400&q=80" alt="Water Bottle">
+    <h2>Water Bottle</h2>
+    <p>Insulated water bottle for hydration on the go.</p>
+    <p><strong>Price:</strong> $12.99</p>
+    <label for="waterbottle" class="add-to-cart"></label>
+  </article>
+
+  <article class="product">
+    <img src="https://images.unsplash.com/photo-1605296867309-46d5465a13f4?auto=format&fit=crop&w=400&q=80" alt="Fitness Band">
+    <h2>Fitness Band</h2>
+    <p>Smart fitness band to track activity & sleep.</p>
+    <p><strong>Price:</strong> $69.99</p>
+    <label for="fitnessband" class="add-to-cart"></label>
+  </article>
+</section>
+
+<div class="cart">
+  <h2>Shopping Cart</h2>
+  <div id="item1" class="cart-item">Resistance Bands Set - $29.99</div>
+  <div id="item2" class="cart-item">Protein Powder - $49.99</div>
+  <div id="item3" class="cart-item">Yoga Mat - $39.99</div>
+  <div id="item4" class="cart-item">Dumbbells Set - $59.99</div>
+  <div id="item5" class="cart-item">Kettlebell - $34.99</div>
+  <div id="item6" class="cart-item">Treadmill - $499.99</div>
+  <div id="item7" class="cart-item">Yoga Block - $14.99</div>
+  <div id="item8" class="cart-item">Protein Bar - $3.99</div>
+  <div id="item9" class="cart-item">Water Bottle - $12.99</div>
+  <div id="item10" class="cart-item">Fitness Band - $69.99</div>
+  <hr>
+  <p class="total">Total: Depends on selection</p>
+</div>
+
+</body>
+</html>
